@@ -5,387 +5,284 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>a private chronicle</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#F7F5F2;--card:#fff;--text:#1A1A1A;--text-l:#8A8A8A;--text-m:#C8C6C2;
-  --border:#1A1A1A;--border-l:#E2DFDA;
-  --font-d:'Arial Black','SF Pro Display','Helvetica Neue',system-ui,sans-serif;
-  --font-b:'SF Pro Text','Helvetica Neue','PingFang SC',system-ui,sans-serif}
+  --bg:#FFFBEB;--card:#FFFFFF;--text:#0F172A;--text-l:#64748B;--text-m:#94A3B8;
+  --border:#F1E8E2;--border-l:#F3EDE8;--primary:#92400E;--accent:#6366F1;
+  --border:#D4C8BC;--border-l:#E8DDD2;--primary:#92400E;--accent:#6366F1;
+  --border:#B09B8A;--border-l:#D6CCC0;--primary:#92400E;--accent:#6366F1;
+  --border:#C4B8AC;--border-l:#DBD1C6;--primary:#92400E;--accent:#6366F1;
+  --font-global:'Inter',system-ui,-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 html{scroll-behavior:smooth}
-body{font-family:var(--font-b);font-weight:300;color:var(--text-l);background:var(--bg);min-height:100vh;padding-bottom:72px;overflow-x:hidden;position:relative}
-body::after{content:'us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us  us';position:fixed;inset:0;z-index:0;color:rgba(0,0,0,0.015);font-size:13px;font-weight:300;font-family:var(--font-b);letter-spacing:36px;line-height:56px;word-break:break-all;text-align:center;pointer-events:none;overflow:hidden;white-space:pre;transform:rotate(-6deg) scale(1.6)}
-input,textarea,select,button{font-family:var(--font-b);outline:none;border-radius:0!important}
-::selection{background:#1A1A1A;color:#fff}
+body{font-family:var(--font-global);font-weight:400;color:var(--text);background:var(--bg);min-height:100vh;padding-bottom:60px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+input,textarea,select,button{font-family:var(--font-global);outline:none;border-radius:0}
+::selection{background:var(--primary);color:#fff}
 
 /* ── Header ── */
-.app-header{background:#fff;padding:48px 20px 28px;text-align:center;position:relative;border-bottom:1px solid var(--border-l)}
-.app-header h1{font-family:var(--font-d);font-weight:600;color:var(--text);font-size:15px;letter-spacing:6px;text-transform:uppercase}
-.app-header p{color:var(--text-m);font-size:9px;margin-top:6px;letter-spacing:4px;font-weight:300}
+.app-header{text-align:left;padding:48px 20px 16px;max-width:600px;margin:0 auto}
+.app-header::before{content:'';display:block;width:100%;height:1px;background:var(--border);margin-bottom:48px}
+.app-header::before{content:'';display:block;width:100%;height:1px;background:var(--primary);margin-bottom:48px;opacity:0.5}
+.app-header::before{content:'';display:block;width:100%;height:1px;background:var(--primary);margin-bottom:48px}
+.app-header h1{font-family:var(--font-global);font-weight:800;font-size:22px;letter-spacing:0.3em;text-transform:uppercase;color:var(--text)}
+.header-date{font-family:var(--font-global);font-size:10px;font-weight:500;letter-spacing:0.4em;text-transform:uppercase;color:var(--text-m);margin-top:6px}
 
 /* ── Tab Nav ── */
-.tab-nav{display:flex;background:#fff;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border-l)}
-.tab-btn{flex:1;min-width:0;padding:16px 4px 14px;border:none;background:transparent;color:var(--text-m);font-size:9px;font-weight:500;cursor:pointer;transition:all 0.2s;position:relative;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:3px;letter-spacing:3px;text-transform:uppercase}
-.tab-btn .tab-icon{font-size:14px;filter:grayscale(1);opacity:0.3;transition:opacity 0.2s}
-.tab-btn::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:var(--border);transform:scaleX(0);transition:transform 0.25s}
-.tab-btn.active{color:var(--text)}
-.tab-btn.active .tab-icon{opacity:0.6}
-.tab-btn.active::after{transform:scaleX(1)}
-.tab-btn:hover .tab-icon{opacity:0.5}
+.tab-nav{display:flex;gap:0;padding:0 20px;max-width:600px;margin:0 auto;border-bottom:1px solid var(--border)}
+.tab-btn{flex:1;padding:16px 0;border:none;background:transparent;color:var(--text-m);font-family:var(--font-global);font-size:11px;font-weight:600;cursor:pointer;text-align:center;letter-spacing:0.2em;text-transform:uppercase;transition:all 0.15s ease;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab-btn .tab-icon{display:none}
+.tab-btn.active{color:var(--primary);border-bottom-color:var(--primary)}
+.tab-btn:hover:not(.active){color:var(--text-l)}
 
 /* ── Pages ── */
-.page{display:none;padding:28px 20px;max-width:600px;margin:0 auto;animation:fadeIn 0.4s ease;position:relative;z-index:1}
+.page{display:none;padding:24px 20px 48px;max-width:600px;margin:0 auto;animation:fadeIn 0.3s ease}
 .page.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.page::before{content:'01';position:absolute;top:0;left:0;font-family:var(--font-d);font-weight:600;font-size:9px;color:var(--text-m);letter-spacing:2px;pointer-events:none}
-.page:nth-of-type(2)::before{content:'02'}
-.page:nth-of-type(3)::before{content:'03'}
-.page:nth-of-type(4)::before{content:'04'}
-.page::after{content:'for two';position:absolute;bottom:0;right:0;font-family:var(--font-d);font-weight:600;font-size:7px;color:var(--text-m);letter-spacing:4px;text-transform:uppercase;pointer-events:none}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 
 /* ── Section Cards ── */
-.section-card{background:var(--card);padding:24px 20px;margin-bottom:8px}
-.section-card h2{font-family:var(--font-d);font-weight:600;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:8px}
-.section-card h2 .h2-icon{font-size:13px;filter:grayscale(1);opacity:0.25}
-.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.section-card{background:var(--card);padding:32px 0;margin-bottom:0;border-bottom:1px solid var(--border-l)}
+.section-card{background:var(--card);padding:32px 8px;margin-bottom:0;border-bottom:1px solid var(--border-l)}
+.section-card:last-child{border-bottom:none}
+.section-card h2{font-family:var(--font-global);font-weight:700;font-size:13px;letter-spacing:0.25em;text-transform:uppercase;color:var(--text);margin-bottom:20px;display:flex;align-items:center}
+.section-card h2 .h2-icon{display:none}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .section-header h2{margin-bottom:0}
 
 /* ── Buttons ── */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:10px;font-weight:500;cursor:pointer;transition:all 0.2s;letter-spacing:0.5px}
-.btn:hover{background:var(--text);color:#fff}
-.btn-primary{background:var(--text);color:#fff;border-color:var(--border)}
-.btn-primary:hover{background:#333}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;border:1px solid var(--border);background:transparent;color:var(--text);font-family:var(--font-global);font-size:10px;font-weight:600;cursor:pointer;letter-spacing:0.2em;text-transform:uppercase;transition:all 0.2s cubic-bezier(0.25,1,0.5,1);border-radius:0}
+.btn:hover{background:var(--primary);color:#fff}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:#78350F}
 .btn-outline{background:transparent;color:var(--text);border-color:var(--border)}
-.btn-outline:hover{background:var(--text);color:#fff}
-.btn-danger{background:transparent;color:var(--text-l);border-color:var(--text-m);font-size:9px}
-.btn-danger:hover{background:var(--text-l);color:#fff;border-color:var(--text-l)}
-.btn-sm{padding:4px 10px;font-size:9px}
+.btn-outline:hover{background:var(--primary);color:#fff}
+.btn-danger{background:transparent;color:var(--text-l);border-color:var(--text-l);font-size:9px}
+.btn-danger:hover{background:var(--primary);color:#fff;border-color:var(--text)}
+.btn-sm{padding:5px 12px;font-size:9px}
 .btn-block{width:100%}
 
 /* ── Forms ── */
-.form-group{margin-bottom:14px}
-.form-group label{display:block;font-size:9px;font-weight:500;color:var(--text-l);margin-bottom:4px;letter-spacing:2px;text-transform:uppercase}
-.form-control{width:100%;padding:10px 14px;border:1px solid var(--border-l);background:var(--bg);font-size:13px;font-weight:300;color:var(--text);transition:border-color 0.2s}
-.form-control:focus{border-color:var(--border)}
-textarea.form-control{min-height:100px;resize:vertical}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:9px;font-weight:600;color:var(--text-m);margin-bottom:6px;letter-spacing:0.3em;text-transform:uppercase}
+.form-control{width:100%;padding:10px 0;border:none;border-bottom:1px solid var(--border);background:transparent;font-family:var(--font-global);font-size:14px;font-weight:400;color:var(--text);transition:border-color 0.15s ease}
+.form-control:focus{border-bottom-color:var(--text);border-bottom-width:2px}
+.form-control:focus{border-bottom-color:var(--primary);border-bottom-width:2px}
+textarea.form-control{min-height:120px;resize:vertical;padding-top:14px}
 
 /* ── Day Counter ── */
-.day-counter{text-align:center;padding:40px 16px 32px}
-.day-counter .big-number{font-family:var(--font-d);font-weight:700;font-size:72px;color:var(--text);line-height:1;letter-spacing:-1px;animation:pulse 4s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.7}}
-.day-counter .day-label{font-size:11px;color:var(--text-l);margin-top:6px;letter-spacing:4px;font-weight:300;text-transform:uppercase}
-.day-counter .start-date{font-size:9px;color:var(--text-m);margin-top:10px;font-weight:400;letter-spacing:1px;text-transform:lowercase}
+.day-counter{text-align:center;padding:60px 0}
+.day-counter .big-number{font-family:var(--font-global);font-weight:800;font-size:140px;color:var(--text);line-height:0.85;letter-spacing:-0.05em}
+.day-counter .day-label{font-family:var(--font-global);font-size:11px;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--text-m);margin-top:16px}
+.day-counter .start-date{font-family:var(--font-global);font-size:10px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-m);margin-top:8px}
 
-/* ── Anniversary List ── */
-.anniversary-list{margin-top:12px}
-.anniversary-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-l)}
+/* ── Anniversary ── */
+.anniversary-list{margin-top:8px}
+.anniversary-item{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border-l)}
+.anniversary-item{display:flex;align-items:center;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--border-l)}
 .anniversary-item:last-child{border-bottom:none}
 .anni-info{flex:1}
-.anni-info .anni-name{font-weight:500;font-size:13px;color:var(--text)}
-.anni-info .anni-date{font-size:11px;color:var(--text-l);margin-top:1px;font-weight:300}
-.anni-info .anni-countdown{font-size:11px;color:var(--text-l);margin-top:1px;font-weight:700}
+.anni-info .anni-name{font-family:var(--font-global);font-weight:600;font-size:15px;color:var(--text)}
+.anni-info .anni-date{font-family:var(--font-global);font-size:10px;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-m);margin-top:3px}
+.anni-info .anni-countdown{font-family:var(--font-global);font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--text);margin-top:3px}
 .anni-actions{display:flex;gap:6px}
 
-/* ── Globe ── */
-#globe-container{width:100%;height:420px;overflow:hidden;position:relative;background:#0a0a0a;cursor:grab;border:1px solid #333;margin-bottom:8px}
-#globe-container:active{cursor:grabbing}
-#globe-container canvas{display:block;width:100%!important;height:100%!important}
-.globe-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.15);font-size:9px;pointer-events:none;text-align:center;background:rgba(0,0,0,0.6);padding:5px 12px;border:1px solid rgba(255,255,255,0.06);white-space:nowrap;font-weight:300;letter-spacing:1px}
-.globe-loading{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:rgba(255,255,255,0.2);font-size:12px;pointer-events:none;text-align:center;font-weight:300}
-.globe-loading .spin{display:inline-block;filter:grayscale(1);opacity:0.5}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* ── Footprint ── */
-.footprint-list{margin-top:12px}
-.footprint-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-l)}
-.footprint-item:last-child{border-bottom:none}
-.fp-info{flex:1}
-.fp-info .fp-name{font-weight:500;font-size:13px;color:var(--text)}
-.fp-info .fp-detail{font-size:11px;color:var(--text-l);margin-top:1px;font-weight:300}
-.fp-actions{display:flex;gap:6px}
+/* ── Footprint Journal ── */
+.fp-journal{display:flex;flex-direction:column}
+.fp-card{padding:20px 0;border-bottom:1px solid var(--border-l)}
+.fp-card{padding:20px 8px;border-bottom:1px solid var(--border-l)}
+.fp-card:last-child{border-bottom:none}
+.fp-card-name{font-family:var(--font-global);font-weight:800;font-size:18px;color:var(--text);letter-spacing:-0.02em}
+.fp-card-date{font-family:var(--font-global);font-size:9px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-m);margin-top:4px}
+.fp-card-meals{margin-top:12px;padding-top:12px;border-top:1px solid var(--border-l)}
+.fp-meal{display:flex;align-items:center;gap:8px;padding:2px 0;font-family:var(--font-global);font-size:12px;color:var(--text-l);font-weight:400}
+.fp-meal-ico{font-size:13px;width:18px;text-align:center;flex-shrink:0}
+.fp-card-note{margin-top:10px;font-family:var(--font-global);font-size:12px;color:var(--text-l);font-weight:400;line-height:1.6}
+.fp-card-actions{margin-top:12px;display:flex;gap:6px}
+.fp-empty{text-align:center;padding:40px 16px;color:var(--text-m)}
+.fp-empty-icon{font-size:28px;display:block;margin-bottom:8px}
+.fp-empty-text{font-family:var(--font-global);font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase}
 
 /* ── Todo ── */
-.todo-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-l)}
+.todo-item{display:flex;align-items:flex-start;gap:12px;padding:16px 0;border-bottom:1px solid var(--border-l)}
+.todo-item{display:flex;align-items:flex-start;gap:12px;padding:16px 4px;border-bottom:1px solid var(--border-l)}
 .todo-item:last-child{border-bottom:none}
-.todo-checkbox{width:18px;height:18px;border:1.5px solid var(--text);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all 0.2s}
-.todo-checkbox:hover{background:#eee}
-.todo-checkbox.done{background:var(--text);border-color:var(--text)}
-.todo-checkbox.done::after{content:'✓';color:#fff;font-size:11px;font-weight:700}
+.todo-checkbox{width:18px;height:18px;border:2px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all 0.15s ease}
+.todo-checkbox:hover{border-color:var(--text)}
+.todo-checkbox.done{background:var(--primary);border-color:var(--primary)}
+.todo-checkbox.done::after{content:'✓';color:var(--bg);font-size:11px;font-weight:700}
 .todo-info{flex:1}
-.todo-info .todo-title{font-size:13px;font-weight:400;color:var(--text)}
+.todo-info .todo-title{font-family:var(--font-global);font-size:13px;font-weight:600;color:var(--text)}
 .todo-info .todo-title.done-text{text-decoration:line-through;color:var(--text-l)}
-.todo-info .todo-date{font-size:11px;color:var(--text-l);margin-top:1px;font-weight:300}
-.todo-info .todo-desc{font-size:11px;color:var(--text-l);margin-top:1px;font-weight:300}
+.todo-info .todo-date{font-family:var(--font-global);font-size:10px;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-m);margin-top:2px}
+.todo-info .todo-desc{font-family:var(--font-global);font-size:11px;color:var(--text-l);margin-top:2px;font-weight:400}
 .todo-actions{display:flex;gap:6px;align-items:center}
 
 /* ── Timeline ── */
-.timeline{position:relative;padding-left:24px;margin-top:8px}
-.timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:1px;background:var(--border-l)}
-.timeline-item{position:relative;padding:0 0 20px 14px}
+.timeline{position:relative;padding-left:20px;margin-top:8px}
+.timeline::before{content:'';position:absolute;left:6px;top:2px;bottom:2px;width:1px;background:var(--border-l)}
+.timeline-item{position:relative;padding:0 0 24px 12px}
 .timeline-item:last-child{padding-bottom:0}
-.timeline-item::before{content:'';position:absolute;left:-20px;top:5px;width:7px;height:7px;background:var(--text);border:none}
-.timeline-item .tl-date{font-size:10px;color:var(--text-l);margin-bottom:3px;font-weight:400;letter-spacing:1px;text-transform:uppercase}
-.timeline-item .tl-title{font-size:13px;font-weight:500;color:var(--text)}
-.timeline-item .tl-desc{font-size:12px;color:var(--text-l);margin-top:3px;line-height:1.6;font-weight:300}
+.timeline-item::before{content:'';position:absolute;left:-16px;top:4px;width:8px;height:8px;background:var(--text)}
+.timeline-item .tl-date{font-family:var(--font-global);font-size:9px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-m);margin-bottom:3px}
+.timeline-item .tl-title{font-family:var(--font-global);font-size:13px;font-weight:600;color:var(--text)}
+.timeline-item .tl-desc{font-family:var(--font-global);font-size:12px;color:var(--text-l);margin-top:3px;line-height:1.6;font-weight:400}
 .timeline-item .tl-actions{margin-top:8px;display:flex;gap:6px}
 
-/* ── Letters ── */
-.letter-form textarea.form-control{min-height:180px}
-.letter-list{margin-top:12px}
-.letter-item{background:#f9f8f6;padding:16px;margin-bottom:8px;position:relative}
-.letter-item .letter-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.letter-item .letter-title{font-weight:500;font-size:13px;color:var(--text)}
-.letter-item .letter-date{font-size:10px;color:var(--text-l);font-weight:300;letter-spacing:0.5px}
-.letter-item .letter-content{font-size:13px;line-height:1.8;color:var(--text);font-weight:300;white-space:pre-wrap}
-.letter-item .letter-actions{margin-top:8px;display:flex;gap:6px;justify-content:flex-end}
-.letter-item .letter-avatar{position:absolute;top:-6px;right:-2px;font-size:20px;opacity:0.08}
-.letter-status{font-size:10px;padding:2px 8px;display:inline-block;border:1px solid var(--border-l);font-weight:400;letter-spacing:0.5px;color:var(--text-l)}
-.email-config-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-l);margin-bottom:12px}
-.email-config-bar .config-status{font-size:10px;color:var(--text-l);display:flex;align-items:center;gap:6px;font-weight:300}
-.config-dot{width:6px;height:6px;display:inline-block;border:1px solid var(--text-l)}
-.config-dot.on{background:var(--text);border-color:var(--text)}
-.config-dot.off{background:transparent;border-color:var(--text-m)}
-
-/* ── Empty state ── */
-.empty-state{text-align:center;padding:32px 16px;color:var(--text-l)}
-.empty-state .empty-icon{font-size:28px;margin-bottom:8px;filter:grayscale(1);opacity:0.15}
-.empty-state p{font-size:12px;font-weight:300}
+/* ── Letter Cards ── */
+.letter-card{padding:24px 0;border-bottom:1px solid var(--border-l)}
+.letter-card:last-child{border-bottom:none}
+.letter-card-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.letter-card-title{font-family:var(--font-global);font-weight:800;font-size:16px;color:var(--text);letter-spacing:-0.02em;text-transform:uppercase}
+.letter-card-meta{font-family:var(--font-global);font-size:9px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-m);white-space:nowrap;margin-left:12px}
+.letter-card-content{font-family:var(--font-global);font-size:13px;line-height:1.9;color:var(--text);font-weight:400;white-space:pre-wrap}
+.letter-card-from{font-family:var(--font-global);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--text-m);margin-top:10px}
+.letter-card-actions{margin-top:10px;display:flex;gap:6px}
 
 /* ── Modal ── */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.25);z-index:200;justify-content:center;align-items:center;padding:20px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:200;justify-content:center;align-items:center;padding:20px}
 .modal-overlay.show{display:flex}
-.modal{background:var(--card);padding:28px 24px;max-width:440px;width:100%;border:1px solid var(--border);animation:modalIn 0.25s ease;max-height:90vh;overflow-y:auto}
-@keyframes modalIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.modal h3{font-family:var(--font-d);font-weight:600;font-size:14px;color:var(--text);margin-bottom:20px;letter-spacing:3px;text-transform:uppercase}
-.modal .modal-actions{display:flex;gap:10px;margin-top:20px}
+.modal{background:var(--card);padding:32px 24px;max-width:440px;width:100%;border:1px solid var(--border);animation:modalIn 0.2s ease;max-height:90vh;overflow-y:auto}
+@keyframes modalIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.modal h3{font-family:var(--font-global);font-weight:800;font-size:14px;letter-spacing:0.25em;text-transform:uppercase;color:var(--text);margin-bottom:24px}
+.modal .modal-actions{display:flex;gap:10px;margin-top:28px}
 .modal .modal-actions .btn{flex:1}
 
 /* ── Toast ── */
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--text);color:#fff;padding:10px 20px;font-size:11px;font-weight:400;opacity:0;transition:all 0.35s;z-index:300;pointer-events:none;white-space:nowrap;letter-spacing:0.5px}
+.toast{position:fixed;bottom:60px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--primary);color:#fff;padding:10px 24px;font-family:var(--font-global);font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;opacity:0;transition:all 0.3s ease;z-index:300;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-
-/* ── Interactions ── */
-.section-card{transition:transform 0.25s ease,box-shadow 0.25s ease}
-.section-card:hover{transform:translateY(-1px);box-shadow:0 1px 12px rgba(0,0,0,0.04)}
-.btn{transition:all 0.15s ease}
-.btn:active{transform:scale(0.97)}
-.todo-checkbox{transition:all 0.2s ease}
-.todo-checkbox:active{transform:scale(0.9)}
-.anniversary-item,.footprint-item,.todo-item{transition:opacity 0.3s ease,transform 0.3s ease}
-.tab-btn{transition:color 0.2s ease}
-.tab-btn .tab-icon{transition:opacity 0.3s ease,transform 0.3s ease}
-.tab-btn:hover .tab-icon{transform:scale(1.1)}
-.page{animation:fadeSlide 0.45s ease both}
-@keyframes fadeSlide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.grabbable{cursor:grab}
-.grabbable:active{cursor:grabbing}
+/* ── Empty State ── */
+.empty-state{text-align:center;padding:40px 16px;color:var(--text-m)}
+.empty-state .empty-icon{font-size:28px;margin-bottom:8px;display:block}
+.empty-state p{font-family:var(--font-global);font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase}
 
 /* ── Responsive ── */
 @media(max-width:480px){
-  .app-header{padding:36px 16px 24px}
-  .app-header h1{font-size:13px}
-  .tab-btn{font-size:8px;padding:14px 2px 12px;letter-spacing:2px}
-  .tab-btn .tab-icon{font-size:12px}
-  .page{padding:20px 14px}
-  .page::before{font-size:8px}
-  .page::after{font-size:6px}
-  .day-counter .big-number{font-size:56px}
-  #globe-container{height:300px}
-  .section-card{padding:20px 14px}
-  .section-card:first-of-type{padding-top:28px}
+  .app-header{padding:36px 16px 12px}
+  .app-header::before{margin-bottom:36px}
+  .app-header h1{font-size:18px}
+  .tab-nav{padding:0 16px}
+  .tab-btn{font-size:10px;padding:14px 0}
+  .page{padding:20px 16px 40px}
+  .day-counter .big-number{font-size:100px}
+  .section-card{padding:24px 0}
   .modal{padding:24px 18px}
 }
-::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:var(--border-l)}
-@media print{body::after{display:none}.tab-nav{display:none}}
-
+@media print{.tab-nav{display:none}}
 </style>
 </head>
 <body>
 
 <header class="app-header">
   <h1>a private chronicle</h1>
+  <p class="header-date">since october 2021</p>
 </header>
 
 <nav class="tab-nav">
-  <button class="tab-btn active" data-tab="anniversary"><span class="tab-icon">✦</span> Days</button>
-  <button class="tab-btn" data-tab="map"><span class="tab-icon">⊙</span> Traces</button>
-  <button class="tab-btn" data-tab="events"><span class="tab-icon">◆</span> Milestones</button>
-  <button class="tab-btn" data-tab="letters"><span class="tab-icon">◈</span> Letters</button>
+  <button class="tab-btn active" data-tab="anniversary"><span class="tab-icon">✦</span>Days</button>
+  <button class="tab-btn" data-tab="map"><span class="tab-icon">⊙</span>Traces</button>
+  <button class="tab-btn" data-tab="events"><span class="tab-icon">◆</span>Milestones</button>
+  <button class="tab-btn" data-tab="letters"><span class="tab-icon">◈</span>Letters</button>
 </nav>
 
 <div class="toast" id="toast"></div>
-
 <div class="modal-overlay" id="modalOverlay">
-  <div class="modal" id="modalContent">
-    <h3 id="modalTitle">Title</h3>
-    <div id="modalBody"></div>
-  </div>
+  <div class="modal" id="modalContent"><h3 id="modalTitle"></h3><div id="modalBody"></div></div>
 </div>
 
-<!-- ===== PAGE: 纪念日 ===== -->
+<!-- Days -->
 <section class="page active" id="pageAnniversary">
   <div class="section-card day-counter">
     <div class="big-number" id="daysTogether">0</div>
     <div class="day-label">days together</div>
     <div class="start-date" id="startDateDisplay">since october 23, 2021</div>
   </div>
-
   <div class="section-card">
-    <h2><span class="h2-icon">✦</span> Anniversaries</h2>
+    <h2><span class="h2-icon">✦</span>Anniversaries</h2>
     <div class="anniversary-list" id="anniversaryList"></div>
-    <button class="btn btn-outline btn-block btn-sm" style="margin-top:8px;" onclick="showAddAnni()">Add →</button>
+    <button class="btn btn-outline btn-block btn-sm" style="margin-top:12px" onclick="showAddAnni()">Add →</button>
   </div>
 </section>
 
-<!-- ===== PAGE: 足迹 ===== -->
+<!-- Traces -->
 <section class="page" id="pageMap">
-  <div class="section-card" style="padding:0;">
-    <div id="globe-container">
-      <div class="globe-loading"><div class="spin">🌍</div><br>loading globe…</div>
-      <div class="globe-hint">drag & scroll to explore</div>
-    </div>
-  </div>
-
-  <div class="section-card footprint-form">
-    <h2><span class="h2-icon">⊙</span> Add a trace</h2>
-    <div class="form-group">
-      <label>Place</label>
-      <input type="text" class="form-control" id="fpName" placeholder="e.g. The Bund">
-    </div>
-    <div class="form-group">
-      <label>Date</label>
-      <input type="date" class="form-control" id="fpDate">
-    </div>
-    <div class="form-group">
-      <label>Coordinates</label>
-      <div style="display:flex;gap:8px;">
-        <input type="number" step="any" class="form-control" id="fpLat" placeholder="Latitude">
-        <input type="number" step="any" class="form-control" id="fpLng" placeholder="Longitude">
+  <div class="section-card">
+    <h2><span class="h2-icon">⊙</span>Add a trace</h2>
+    <div class="form-group"><label>Place</label><input type="text" class="form-control" id="fpName" placeholder="e.g. The Bund"></div>
+    <div class="form-group"><label>Date</label><input type="date" class="form-control" id="fpDate"></div>
+    <div class="form-group"><label>Note</label><input type="text" class="form-control" id="fpNote" placeholder="What happened that day…"></div>
+    <div style="padding-top:16px;border-top:1px solid var(--border-l);margin-top:4px;margin-bottom:12px">
+      <div style="font-size:9px;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--text-m);margin-bottom:10px">Meals</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:14px;width:18px;text-align:center">🍳</span><input type="text" class="form-control" id="fpBreakfast" placeholder="Breakfast" style="font-size:13px;padding:8px 0"></div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:14px;width:18px;text-align:center">🍜</span><input type="text" class="form-control" id="fpLunch" placeholder="Lunch" style="font-size:13px;padding:8px 0"></div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:14px;width:18px;text-align:center">🍷</span><input type="text" class="form-control" id="fpDinner" placeholder="Dinner" style="font-size:13px;padding:8px 0"></div>
       </div>
     </div>
-    <div class="form-group">
-      <label>Note</label>
-      <input type="text" class="form-control" id="fpNote" placeholder="What happened that day…">
-    </div>
     <button class="btn btn-primary btn-block" onclick="addFootprint()">Save →</button>
-    <button class="btn btn-outline btn-block btn-sm" style="margin-top:8px;" onclick="resetGlobeView()">← Back home</button>
   </div>
-
   <div class="section-card">
-    <h2><span class="h2-icon">⊙</span> Places visited</h2>
-    <div class="footprint-list" id="footprintList"></div>
+    <h2><span class="h2-icon">⊙</span>Footprint Journal</h2>
+    <div class="fp-journal" id="fpJournal"></div>
   </div>
 </section>
 
-<!-- ===== PAGE: 大事记 ===== -->
+<!-- Milestones -->
 <section class="page" id="pageEvents">
   <div class="section-card">
-    <div class="section-header">
-      <h2><span class="h2-icon">📝</span> To Do</h2>
-      <button class="btn btn-outline btn-sm" onclick="showAddTodoModal()">Add →</button>
-    </div>
-    <div id="todoList">
-      <div class="empty-state"><div class="empty-icon">📝</div><p>nothing planned together yet</p></div>
-    </div>
+    <div class="section-header"><h2><span class="h2-icon">📝</span>To Do</h2><button class="btn btn-outline btn-sm" onclick="showAddTodoModal()">Add →</button></div>
+    <div id="todoList"><div class="empty-state"><div class="empty-icon">📝</div><p>nothing yet</p></div></div>
   </div>
-
   <div class="section-card">
-    <div class="section-header">
-      <h2><span class="h2-icon">🎉</span> Done</h2>
-    </div>
-    <div class="timeline" id="doneTimeline">
-      <div class="empty-state"><div class="empty-icon">🎊</div><p>nothing completed yet</p></div>
-    </div>
+    <div class="section-header"><h2><span class="h2-icon">🎉</span>Done</h2></div>
+    <div class="timeline" id="doneTimeline"><div class="empty-state"><div class="empty-icon">🎊</div><p>nothing yet</p></div></div>
   </div>
 </section>
 
-<!-- ===== PAGE: 写信 ===== -->
+<!-- Letters -->
 <section class="page" id="pageLetters">
-  <div class="section-card letter-form">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h2 style="margin:0"><span class="h2-icon">◈</span> Write a letter</h2>
-      <button class="btn btn-outline btn-sm" onclick="showEmailConfigModal()">Settings</button>
-    </div>
-    <div class="email-config-bar" id="emailConfigBar">
-      <span class="config-status">
-        <span class="config-dot" id="configDot">⚪</span>
-        <span id="configStatusText">not configured</span>
-      </span>
-      <span style="font-size:10px;color:var(--text-l);font-weight:300;letter-spacing:0.5px;" id="configRecipient"></span>
-    </div>
-    <div class="form-group">
-      <label>To</label>
-      <input type="text" class="form-control" id="letterRecipient" placeholder="their email address">
-    </div>
-    <div class="form-group">
-      <label>Subject</label>
-      <input type="text" class="form-control" id="letterTitle" placeholder="a letter for you…">
-    </div>
-    <div class="form-group">
-      <label>From</label>
-      <input type="text" class="form-control" id="letterAuthor" placeholder="your name">
-    </div>
-    <div class="form-group">
-      <label>Message</label>
-      <textarea class="form-control" id="letterContent" placeholder="write what's on your mind…"></textarea>
-    </div>
-    <button class="btn btn-primary btn-block" onclick="sendLetter()">Send →</button>
-  </div>
-
   <div class="section-card">
-    <div class="section-header">
-      <h2><span class="h2-icon">◈</span> Sent letters</h2>
-    </div>
-    <div class="letter-list" id="letterList"></div>
+    <h2><span class="h2-icon">◈</span>Write a letter</h2>
+    <div class="form-group"><label>Subject</label><input type="text" class="form-control" id="letterTitle" placeholder="a letter for you…"></div>
+    <div class="form-group"><label>From</label><input type="text" class="form-control" id="letterAuthor" placeholder="your name"></div>
+    <div class="form-group"><label>Message</label><textarea class="form-control" id="letterContent" placeholder="write what's on your mind…"></textarea></div>
+    <button class="btn btn-primary btn-block" onclick="sendLetter()">Save →</button>
+  </div>
+  <div class="section-card">
+    <h2><span class="h2-icon">◈</span>Sent letters</h2>
+    <div id="letterList"></div>
   </div>
 </section>
 
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.163.0/examples/jsm/"
-  }
-}
-</script>
-<!-- EmailJS -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-<!-- ===== Main App Script ===== -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* ============================== DATA ============================== */
-const STORAGE_KEY = 'couple_story_data';
-const DEF = {
-  startDate: '2021-10-23',
-  anniversaries: [
-    { name: '确认关系', date: '2021-10-23' },
-    { name: '195410', date: '2021-07-13' },
-    { name: '滴', date: '2021-05-05' },
-  ],
-  todos: [],
-  doneEvents: [],
-  footprints: [],
-  letters: [],
-  emailConfig: { publicKey:'', serviceId:'', templateId:'', recipientEmail:'' },
+/* ============================== DATA (Supabase) ============================== */
+const SB_URL='https://zwcovofspnpacgfpqcuz.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3Y292b2ZzcG5wYWNnZnBxY3V6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1OTE3NDQsImV4cCI6MjA5OTE2Nzc0NH0.2ZN6G_ffPeZ0lN1_VM2cxgsc7505vPjWYviDQ3Y2Qr0';
+const STORAGE_KEY='couple_story_data';
+const DEF={
+  startDate:'2021-10-23',
+  anniversaries:[{name:'确认关系',date:'2021-10-23'},{name:'195410',date:'2021-07-13'},{name:'滴',date:'2021-05-05'}],
+  todos:[],doneEvents:[],footprints:[],letters:[]
 };
-
-function loadData(){
-  try{
-    const r=localStorage.getItem(STORAGE_KEY);
-    if(r){const p=JSON.parse(r);for(const k of Object.keys(DEF))if(!(k in p))p[k]=DEF[k];return p}
-  }catch(e){}
-  return JSON.parse(JSON.stringify(DEF));
+const sb=supabase.createClient(SB_URL,SB_KEY);
+let data=JSON.parse(JSON.stringify(DEF));
+async function loadRemote(){
+  try{const{data:r,error}=await sb.from('chronicle_data').select('value').eq('key',STORAGE_KEY).single();
+    if(r&&r.value){const p=r.value;for(const k of Object.keys(DEF))if(!(k in p))p[k]=DEF[k];data=p;updateAll()}
+  }catch(e){console.warn('Supabase load failed, using defaults')}
 }
-let data=loadData();
-function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
+async function saveData(){
+  try{await sb.from('chronicle_data').upsert({key:STORAGE_KEY,value:data},{onConflict:'key'})}catch(e){console.warn('Supabase save failed')}
+}
 
 /* ============================== UTILS ============================== */
-function fmt(d){if(!d)return '';const[y,m,dd]=d.split('-');const mn=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];return mn[parseInt(m)-1]+' '+parseInt(dd)+', '+y}
+function fmt(d){if(!d)return'';const[y,m,dd]=d.split('-');const mn=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];return mn[parseInt(m)-1]+' '+parseInt(dd)+', '+y}
 function days(d1,d2){return Math.floor((new Date(d2+'T00:00:00')-new Date(d1+'T00:00:00'))/(864e5))}
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function esc(s){if(!s)return '';const e=document.createElement('div');e.textContent=s;return e.innerHTML}
+function esc(s){if(!s)return'';const e=document.createElement('div');e.textContent=s;return e.innerHTML}
 let _tt;function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>e.classList.remove('show'),2200)}
 
 /* ============================== MODAL ============================== */
@@ -394,548 +291,83 @@ function closeModal(){document.getElementById('modalOverlay').classList.remove('
 document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal()});
 
 /* ============================== TABS ============================== */
-document.querySelectorAll('.tab-btn').forEach(btn=>{
-  btn.addEventListener('click',function(){
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-    this.classList.add('active');
-    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-    const tab=this.dataset.tab;
-    document.getElementById('page'+tab[0].toUpperCase()+tab.slice(1)).classList.add('active');
-    if(tab==='map'&&globeReady)setTimeout(()=>{if(typeof resizeGlobe==='function')resizeGlobe()},200);
-  });
-});
+document.querySelectorAll('.tab-btn').forEach(btn=>{btn.addEventListener('click',function(){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const tab=this.dataset.tab;document.getElementById('page'+tab[0].toUpperCase()+tab.slice(1)).classList.add('active')})});
 
 /* ===================== PAGE 1: ANNIVERSARY ======================== */
 function updateAnniversary(){
-  const el=document.getElementById('daysTogether');
-  const sd=document.getElementById('startDateDisplay');
-  if(data.startDate){
-    const n=days(data.startDate,today())+1;
-    el.textContent=n>0?n:'0';
-    sd.textContent='since '+fmt(data.startDate);
-  }else{el.textContent='❤';sd.textContent='set a start date'}
-
+  const el=document.getElementById('daysTogether'),sd=document.getElementById('startDateDisplay');
+  if(data.startDate){const n=days(data.startDate,today())+1;el.textContent=n>0?n:'0';sd.textContent='since '+fmt(data.startDate)}else{el.textContent='♥';sd.textContent='set a start date'}
   const list=document.getElementById('anniversaryList');
-  if(!data.anniversaries.length){
-    list.innerHTML='<div class="empty-state"><div class="empty-icon">🎂</div><p>no anniversaries yet</p></div>';
-    return;
-  }
+  if(!data.anniversaries.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">✦</div><p>no anniversaries yet</p></div>';return}
   const t=today();
-  list.innerHTML=data.anniversaries.map((a,i)=>{
-    const n=days(a.date,t)+1;
-    return '<div class="anniversary-item"><div class="anni-info"><div class="anni-name">'+esc(a.name)+'</div><div class="anni-date">'+fmt(a.date)+'</div><div class="anni-countdown">'+(n>=0?'❤ '+n+' days':'yet to come')+'</div></div><div class="anni-actions"><button class="btn btn-danger btn-sm" onclick="deleteAnni('+i+')">Delete</button></div></div>'
-  }).join('');
+  list.innerHTML=data.anniversaries.map((a,i)=>{const n=days(a.date,t)+1;return'<div class="anniversary-item"><div class="anni-info"><div class="anni-name">'+esc(a.name)+'</div><div class="anni-date">'+fmt(a.date)+'</div><div class="anni-countdown">'+(n>=0?'♥ '+n+' days':'yet to come')+'</div></div><div class="anni-actions"><button class="btn btn-danger btn-sm" onclick="deleteAnni('+i+')">Delete</button></div></div>'}).join('')
 }
-
 function showAddAnni(){
   showModal('Add anniversary','<div class="form-group"><label>Name</label><input type="text" class="form-control" id="mAnniName" placeholder="e.g. First date"></div><div class="form-group"><label>Date</label><input type="date" class="form-control" id="mAnniDate"></div><div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="confirmAnni()">Add →</button></div>')
 }
-function confirmAnni(){
-  const n=document.getElementById('mAnniName').value.trim();
-  const d=document.getElementById('mAnniDate').value;
-  if(!n){toast('Please enter a name');return}
-  if(!d){toast('Please pick a date');return}
-  data.anniversaries.push({name:n,date:d});
-  saveData();closeModal();updateAll();
-  toast('Anniversary added')
-}
+function confirmAnni(){const n=document.getElementById('mAnniName').value.trim(),d=document.getElementById('mAnniDate').value;if(!n){toast('Please enter a name');return}if(!d){toast('Please pick a date');return}data.anniversaries.push({name:n,date:d});saveData();closeModal();updateAll();toast('Anniversary added')}
 function deleteAnni(i){data.anniversaries.splice(i,1);saveData();updateAll();toast('Deleted')}
 
-/* ===================== PAGE 2: GLOBE MAP ======================== */
-let globeReady=false;
-// initGlobe is defined in the module script below
-const _globeCallbacks={};
-
+/* ===================== PAGE 2: FOOTPRINTS ======================== */
 function addFootprint(){
-  const n=document.getElementById('fpName').value.trim();
-  const d=document.getElementById('fpDate').value;
-  const lat=parseFloat(document.getElementById('fpLat').value);
-  const lng=parseFloat(document.getElementById('fpLng').value);
-  const note=document.getElementById('fpNote').value.trim();
+  const n=document.getElementById('fpName').value.trim(),d=document.getElementById('fpDate').value,note=document.getElementById('fpNote').value.trim();
+  const bf=document.getElementById('fpBreakfast').value.trim(),lu=document.getElementById('fpLunch').value.trim(),di=document.getElementById('fpDinner').value.trim();
   if(!n){toast('Please enter a place name');return}
-  if(isNaN(lat)||isNaN(lng)){toast('Please enter valid coordinates');return}
-  data.footprints.push({name:n,date:d,lat,lng,note});
+  const meals={};if(bf)meals.breakfast=bf;if(lu)meals.lunch=lu;if(di)meals.dinner=di;
+  data.footprints.push({name:n,date:d,note,meals:Object.keys(meals).length?meals:null});
   saveData();updateAll();
-  document.getElementById('fpName').value='';document.getElementById('fpDate').value=today();
-  document.getElementById('fpLat').value='';document.getElementById('fpLng').value='';document.getElementById('fpNote').value='';
-  toast('Trace saved');
+  document.getElementById('fpName').value='';document.getElementById('fpDate').value=today();document.getElementById('fpNote').value='';
+  document.getElementById('fpBreakfast').value='';document.getElementById('fpLunch').value='';document.getElementById('fpDinner').value='';
+  toast('Trace saved')
+}
+function updateFpList(){
+  const jl=document.getElementById('fpJournal');
+  if(!data.footprints.length){jl.innerHTML='<div class="fp-empty"><span class="fp-empty-icon">⊙</span><span class="fp-empty-text">no traces yet</span></div>';return}
+  jl.innerHTML=data.footprints.map((fp,i)=>{
+    let m='';
+    if(fp.meals){if(fp.meals.breakfast)m+='<div class="fp-meal"><span class="fp-meal-ico">🍳</span><span>'+esc(fp.meals.breakfast)+'</span></div>';if(fp.meals.lunch)m+='<div class="fp-meal"><span class="fp-meal-ico">🍜</span><span>'+esc(fp.meals.lunch)+'</span></div>';if(fp.meals.dinner)m+='<div class="fp-meal"><span class="fp-meal-ico">🍷</span><span>'+esc(fp.meals.dinner)+'</span></div>'}
+    return'<div class="fp-card"><div class="fp-card-date">'+(fp.date?fmt(fp.date):'')+'</div><div class="fp-card-name">'+esc(fp.name)+'</div>'+(m?'<div class="fp-card-meals">'+m+'</div>':'')+(fp.note?'<div class="fp-card-note">'+esc(fp.note)+'</div>':'')+'<div class="fp-card-actions"><button class="btn btn-danger btn-sm" onclick="deleteFp('+i+')">Delete</button></div></div>'
+  }).join('')
 }
 function deleteFp(i){data.footprints.splice(i,1);saveData();updateAll();toast('Deleted')}
 
-function updateFpList(){
-  const list=document.getElementById('footprintList');
-  if(!data.footprints.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">🗺️</div><p>no traces yet — add a place!</p></div>';return}
-  list.innerHTML=data.footprints.map((fp,i)=>{
-    const cn=fp.lat>18&&fp.lat<54&&fp.lng>73&&fp.lng<135;
-    return '<div class="footprint-item"><div class="fp-info"><div class="fp-name">'+(cn?'📍':'🌏')+' '+esc(fp.name)+'</div><div class="fp-detail">'+(fp.date?fmt(fp.date):'')+(fp.lat?' · '+fp.lat.toFixed(4)+', '+fp.lng.toFixed(4):'')+'</div>'+(fp.note?'<div class="fp-detail">📝 '+esc(fp.note)+'</div>':'')+'</div><div class="fp-actions"><button class="btn btn-sm btn-outline" onclick="flyToFp('+i+')">✈️</button><button class="btn btn-danger btn-sm" onclick="deleteFp('+i+')">Delete</button></div></div>'
-  }).join('');
-}
-
-function flyToFp(i){
-  const fp=data.footprints[i];
-  if(fp&&fp.lat&&fp.lng&&typeof setGlobeView==='function')setGlobeView(fp.lat,fp.lng)
-}
-function resetGlobeView(){if(typeof setGlobeView==='function')setGlobeView(35,105)}
-
 /* ===================== PAGE 3: TODO & DONE ======================== */
 function renderTodoDone(){
-  // To Do
   const te=document.getElementById('todoList');
-  if(!data.todos||!data.todos.length){
-    te.innerHTML='<div class="empty-state"><div class="empty-icon">📝</div><p>nothing planned together yet</p></div>';
-  }else{
-    te.innerHTML=data.todos.map((t,i)=>'<div class="todo-item"><div class="todo-checkbox'+(t.done?' done':'')+'" onclick="toggleTodo('+i+')"></div><div class="todo-info"><div class="todo-title'+(t.done?' done-text':'')+'">'+esc(t.title)+'</div>'+(t.date?'<div class="todo-date">📅 '+fmt(t.date)+'</div>':'')+(t.description?'<div class="todo-desc">'+esc(t.description)+'</div>':'')+'</div><div class="todo-actions"><button class="btn btn-danger btn-sm" onclick="deleteTodo('+i+')">Delete</button></div></div>').join('');
-  }
-  // Done
-  const de=document.getElementById('doneTimeline');
-  const di=(data.doneEvents||[]).filter(e=>e.done);
-  if(!di.length){de.innerHTML='<div class="empty-state"><div class="empty-icon">🎊</div><p>nothing completed yet</p></div>';return}
+  if(!data.todos||!data.todos.length){te.innerHTML='<div class="empty-state"><div class="empty-icon">📝</div><p>nothing yet</p></div>'}else{te.innerHTML=data.todos.map((t,i)=>'<div class="todo-item"><div class="todo-checkbox'+(t.done?' done':'')+'" onclick="toggleTodo('+i+')"></div><div class="todo-info"><div class="todo-title'+(t.done?' done-text':'')+'">'+esc(t.title)+'</div>'+(t.date?'<div class="todo-date">📅 '+fmt(t.date)+'</div>':'')+(t.description?'<div class="todo-desc">'+esc(t.description)+'</div>':'')+'</div><div class="todo-actions"><button class="btn btn-danger btn-sm" onclick="deleteTodo('+i+')">Delete</button></div></div>').join('')}
+  const de=document.getElementById('doneTimeline'),di=(data.doneEvents||[]).filter(e=>e.done);
+  if(!di.length){de.innerHTML='<div class="empty-state"><div class="empty-icon">🎊</div><p>nothing yet</p></div>';return}
   const ds=[...di].sort((a,b)=>b.date.localeCompare(a.date));
-  de.innerHTML='<div class="timeline">'+ds.map((ev,i)=>{
-    const ri=data.doneEvents.indexOf(ev);
-    return '<div class="timeline-item"><div class="tl-date">'+fmt(ev.date)+'</div><div class="tl-title">✅ '+esc(ev.title)+'</div>'+(ev.description?'<div class="tl-desc">'+esc(ev.description)+'</div>':'')+'<div class="tl-actions"><button class="btn btn-danger btn-sm" onclick="deleteDone('+ri+')">Delete</button></div></div>'
-  }).join('')+'</div>';
+  de.innerHTML='<div class="timeline">'+ds.map((ev,i)=>{const ri=data.doneEvents.indexOf(ev);return'<div class="timeline-item"><div class="tl-date">'+fmt(ev.date)+'</div><div class="tl-title">✅ '+esc(ev.title)+'</div>'+(ev.description?'<div class="tl-desc">'+esc(ev.description)+'</div>':'')+'<div class="tl-actions"><button class="btn btn-danger btn-sm" onclick="deleteDone('+ri+')">Delete</button></div></div>'}).join('')+'</div>'
 }
-
-function toggleTodo(i){
-  const t=data.todos[i];
-  if(!t)return;
-  if(!t.done){
-    t.done=true;t.completedDate=today();
-    data.doneEvents=data.doneEvents||[];
-    data.doneEvents.push({title:t.title,date:t.date||today(),description:t.description?'✅ '+t.description:'completed',done:true});
-    data.todos.splice(i,1);
-    toast('Nice — one more done');
-  }
-  saveData();updateAll();
-}
+function toggleTodo(i){const t=data.todos[i];if(!t)return;if(!t.done){t.done=true;t.completedDate=today();data.doneEvents=data.doneEvents||[];data.doneEvents.push({title:t.title,date:t.date||today(),description:t.description?'✅ '+t.description:'completed',done:true});data.todos.splice(i,1);toast('Nice — one more done')}saveData();updateAll()}
 function deleteTodo(i){data.todos.splice(i,1);saveData();updateAll();toast('Deleted')}
 function deleteDone(i){data.doneEvents.splice(i,1);saveData();updateAll();toast('Deleted')}
-
-function showAddTodoModal(){
-  showModal('Add to do','<div class="form-group"><label>What to do</label><input type="text" class="form-control" id="mTodoTitle" placeholder="watch the northern lights"></div><div class="form-group"><label>Plan date (optional)</label><input type="date" class="form-control" id="mTodoDate"></div><div class="form-group"><label>Notes (optional)</label><textarea class="form-control" id="mTodoDesc"></textarea></div><div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="confirmTodo()">Add →</button></div>')
-}
-function confirmTodo(){
-  const t=document.getElementById('mTodoTitle').value.trim();
-  const d=document.getElementById('mTodoDate').value;
-  const de=document.getElementById('mTodoDesc').value.trim();
-  if(!t){toast('Please enter something');return}
-  data.todos=data.todos||[];
-  data.todos.push({title:t,date:d,description:de,done:false});
-  saveData();closeModal();updateAll();
-  toast('Added')
-}
+function showAddTodoModal(){showModal('Add to do','<div class="form-group"><label>What to do</label><input type="text" class="form-control" id="mTodoTitle" placeholder="watch the northern lights"></div><div class="form-group"><label>Plan date (optional)</label><input type="date" class="form-control" id="mTodoDate"></div><div class="form-group"><label>Notes (optional)</label><textarea class="form-control" id="mTodoDesc"></textarea></div><div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="confirmTodo()">Add →</button></div>')}
+function confirmTodo(){const t=document.getElementById('mTodoTitle').value.trim(),d=document.getElementById('mTodoDate').value,de=document.getElementById('mTodoDesc').value.trim();if(!t){toast('Please enter something');return}data.todos=data.todos||[];data.todos.push({title:t,date:d,description:de,done:false});saveData();closeModal();updateAll();toast('Added')}
 
 /* ===================== PAGE 4: LETTERS ======================== */
-function updateEmailBar(){
-  const c=data.emailConfig||{};
-  const dot=document.getElementById('configDot');
-  const st=document.getElementById('configStatusText');
-  const r=document.getElementById('configRecipient');
-  if(c.publicKey&&c.serviceId&&c.templateId){
-    dot.className='config-dot on';
-    st.textContent='configured ✓';
-    r.textContent=c.recipientEmail?'→ '+c.recipientEmail:'';
-  }else{
-    dot.className='config-dot off';
-    st.textContent='not configured';
-    r.textContent='';
-  }
-}
-function showEmailConfigModal(){
-  const c=data.emailConfig||{};
-  showModal('Email settings','<p style="font-size:11px;color:var(--text-l);font-weight:300;margin-bottom:14px;">Use <a href="https://www.emailjs.com" target="_blank" style="color:var(--text);">EmailJS</a> to send letters. Get your keys from the Dashboard.</p><div class="form-group"><label>Public Key</label><input type="text" class="form-control" id="cfgPK" value="'+esc(c.publicKey||'')+'" placeholder="Public Key"></div><div class="form-group"><label>Service ID</label><input type="text" class="form-control" id="cfgSID" value="'+esc(c.serviceId||'')+'" placeholder="Service ID"></div><div class="form-group"><label>Template ID</label><input type="text" class="form-control" id="cfgTID" value="'+esc(c.templateId||'')+'" placeholder="Template ID"></div><div class="form-group"><label>Recipient email</label><input type="email" class="form-control" id="cfgRec" value="'+esc(c.recipientEmail||'')+'" placeholder="their email address"></div><div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="confirmEmail()">Save →</button></div>')
-}
-function confirmEmail(){
-  data.emailConfig={publicKey:document.getElementById('cfgPK').value.trim(),serviceId:document.getElementById('cfgSID').value.trim(),templateId:document.getElementById('cfgTID').value.trim(),recipientEmail:document.getElementById('cfgRec').value.trim()};
-  saveData();closeModal();updateEmailBar();toast('Settings saved')
-}
-async function sendLetter(){
-  const r=document.getElementById('letterRecipient').value.trim();
-  const t=document.getElementById('letterTitle').value.trim();
-  const a=document.getElementById('letterAuthor').value.trim();
-  const c=document.getElementById('letterContent').value.trim();
+function sendLetter(){
+  const t=document.getElementById('letterTitle').value.trim(),a=document.getElementById('letterAuthor').value.trim(),c=document.getElementById('letterContent').value.trim();
   if(!c){toast('Write something first');return}
-  if(!r){toast('Please enter their email');return}
-  const letter={title:t||'untitled',author:a||'',content:c,recipient:r,date:today(),emailed:false};
-  const cfg=data.emailConfig||{};
-  if(cfg.publicKey&&cfg.serviceId&&cfg.templateId){
-    try{
-      emailjs.init(cfg.publicKey);
-      await emailjs.send(cfg.serviceId,cfg.templateId,{to_email:r,from_name:a||'your other half',to_name:'my dear',subject:t||'a letter for you 💌',message:c,date:fmt(today())});
-      letter.emailed=true;
-      toast('Letter sent');
-    }catch(e){console.error(e);toast('Failed to send, but saved locally')}
-  }else{toast('Saved (locally — no email configured)')}
-  data.letters.push(letter);saveData();updateAll();
-  document.getElementById('letterRecipient').value='';
-  document.getElementById('letterTitle').value='';
-  document.getElementById('letterAuthor').value='';
-  document.getElementById('letterContent').value='';
+  data.letters.push({title:t||'untitled',author:a||'',content:c,date:today()});
+  saveData();updateAll();
+  document.getElementById('letterTitle').value='';document.getElementById('letterAuthor').value='';document.getElementById('letterContent').value='';
+  toast('Letter saved')
 }
 function renderLetters(){
   const list=document.getElementById('letterList');
-  if(!data.letters.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">💌</div><p>no letters written yet</p></div>';return}
+  if(!data.letters.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">◈</div><p>no letters yet</p></div>';return}
   const ss=[...data.letters].sort((a,b)=>b.date.localeCompare(a.date));
-  list.innerHTML=ss.map((l,i)=>{
-    const ri=data.letters.indexOf(l);
-    return '<div class="letter-item"><div class="letter-avatar">💌</div><div class="letter-header"><div class="letter-title">'+esc(l.title)+'</div><div class="letter-date">'+fmt(l.date)+'</div></div>'+(l.author?'<div style="font-size:11px;color:var(--text-l);font-weight:300;margin-bottom:4px;">from '+esc(l.author)+'</div>':'')+'<div style="margin-bottom:6px;"><span class="letter-status '+(l.emailed?'sent':'unsent')+'">'+(l.emailed?'sent ✈':'local 💾')+'</span><span style="font-size:10px;color:var(--text-l);font-weight:300;margin-left:4px;">to '+esc(l.recipient)+'</span></div><div class="letter-content">'+esc(l.content)+'</div><div class="letter-actions"><button class="btn btn-danger btn-sm" onclick="deleteLetter('+ri+')">Delete</button></div></div>'
-  }).join('');
+  list.innerHTML=ss.map((l,i)=>{const ri=data.letters.indexOf(l);return'<div class="letter-card"><div class="letter-card-top"><div class="letter-card-title">'+esc(l.title)+'</div><div class="letter-card-meta">'+fmt(l.date)+'</div></div>'+(l.author?'<div class="letter-card-from">— '+esc(l.author)+'</div>':'')+'<div class="letter-card-content">'+esc(l.content)+'</div><div class="letter-card-actions"><button class="btn btn-danger btn-sm" onclick="deleteLetter('+ri+')">Delete</button></div></div>'}).join('')
 }
 function deleteLetter(i){data.letters.splice(i,1);saveData();updateAll();toast('Deleted')}
 
-/* ===================== GLOBE THREE.JS ======================== */
-// This function is called from the module script after Three.js loads
-window._globeAPI = {
-  addMarkers: function(){},
-  setView: function(){},
-  resize: function(){},
-};
-
-function initGlobe(){/* implemented in module script below */}
-
-function renderGlobeMarkers(){
-  if(globeReady&&typeof window._globeAPI.addMarkers==='function'){
-    window._globeAPI.addMarkers(data.footprints);
-  }
-}
-function setGlobeView(lat,lng){
-  if(typeof window._globeAPI.setView==='function')window._globeAPI.setView(lat,lng);
-}
-function resizeGlobe(){
-  if(typeof window._globeAPI.resize==='function')window._globeAPI.resize();
-}
-
 /* ===================== UPDATE ALL ======================== */
-function updateAll(){
-  updateAnniversary();
-  updateFpList();
-  renderGlobeMarkers();
-  renderTodoDone();
-  renderLetters();
-  updateEmailBar();
-}
+function updateAll(){updateAnniversary();updateFpList();renderTodoDone();renderLetters()}
 
 /* ===================== INIT ======================== */
-document.addEventListener('DOMContentLoaded',function(){
-  document.getElementById('fpDate').value=today();
-  updateAll();
-  const c=data.emailConfig||{};
-  if(c.publicKey){try{emailjs.init(c.publicKey)}catch(e){}}
-
-  /* ── Count-up animation for day counter ── */
-  const bigNum = document.getElementById('daysTogether');
-  const target = parseInt(bigNum.textContent) || 0;
-  if (target > 0) {
-    bigNum.textContent = '0';
-    let current = 0;
-    const step = Math.max(1, Math.floor(target / 60));
-    const interval = setInterval(() => {
-      current += step;
-      if (current >= target) {
-        bigNum.textContent = target;
-        clearInterval(interval);
-      } else {
-        bigNum.textContent = current;
-      }
-    }, 20);
-  }
-
-  /* ── Staggered reveal for list items on tab switch ── */
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-      setTimeout(() => {
-        const activePage = document.querySelector('.page.active');
-        if (!activePage) return;
-        const items = activePage.querySelectorAll('.anniversary-item, .footprint-item, .todo-item, .timeline-item, .letter-item');
-        items.forEach((item, i) => {
-          item.style.opacity = '0';
-          item.style.transform = 'translateY(8px)';
-          setTimeout(() => {
-            item.style.opacity = '1';
-            item.style.transform = 'translateY(0)';
-          }, 40 + i * 50);
-        });
-      }, 50);
-    });
-  });
-});
+document.addEventListener('DOMContentLoaded',async function(){document.getElementById('fpDate').value=today();await loadRemote();updateAll()});
 </script>
-
-<!-- ===== Three.js Globe (type=module) ===== -->
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
-const container = document.getElementById('globe-container');
-if (!container) { console.error('No globe container'); throw new Error('No globe container'); }
-
-/* ---- Try WebGL, fallback if unavailable ---- */
-let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-} catch(e) {
-  console.warn('WebGL not available, showing fallback', e);
-  container.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:rgba(255,255,255,0.2);font-size:12px;font-weight:300;letter-spacing:1px;font-family:var(--font-b);">globe unavailable</div>';
-  globeReady = true;
-  throw new Error('WebGL unavailable');
-}
-
-/* Ensure container has size */
-const w = container.clientWidth || Math.min(640, window.innerWidth - 40);
-const h = container.clientHeight || Math.min(420, (w * 0.7));
-
-/* ---- Scene Setup ---- */
-const scene = new THREE.Scene();
-
-/* Dark starfield background using a canvas */
-const starCanvas = document.createElement('canvas');
-starCanvas.width = 1024;
-starCanvas.height = 512;
-const sCtx = starCanvas.getContext('2d');
-const grad = sCtx.createLinearGradient(0,0,0,512);
-grad.addColorStop(0,'#030515');
-grad.addColorStop(1,'#0f1428');
-sCtx.fillStyle = grad;
-sCtx.fillRect(0,0,1024,512);
-for(let i=0;i<800;i++){
-  const x=Math.random()*1024,y=Math.random()*512,s=Math.random()*2.5+0.5;
-  sCtx.beginPath();
-  sCtx.arc(x,y,s,0,Math.PI*2);
-  sCtx.fillStyle='rgba(255,255,255,'+(0.3+Math.random()*0.7)+')';
-  sCtx.fill();
-}
-scene.background = new THREE.CanvasTexture(starCanvas);
-
-const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 1000);
-camera.position.set(0, 0.5, 3.2);
-
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-renderer.setSize(w, h);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-container.appendChild(renderer.domElement);
-
-/* Remove the loading text */
-const loadingEl = container.querySelector('.globe-loading');
-if (loadingEl) loadingEl.remove();
-
-/* ---- Earth ---- */
-const EARTH_RADIUS = 1;
-const earthGeo = new THREE.SphereGeometry(EARTH_RADIUS, 64, 64);
-
-const texLoader = new THREE.TextureLoader();
-const earthMat = new THREE.MeshPhongMaterial({
-  map: texLoader.load('https://unpkg.com/three-globe@2.24.13/example/img/earth-blue-marble.jpg'),
-  bumpMap: texLoader.load('https://unpkg.com/three-globe@2.24.13/example/img/earth-topology.png'),
-  bumpScale: 0.04,
-  specular: new THREE.Color('white'),
-  specularMap: texLoader.load('https://unpkg.com/three-globe@2.24.13/example/img/earth-water.png'),
-});
-const earth = new THREE.Mesh(earthGeo, earthMat);
-scene.add(earth);
-
-/* ---- Atmosphere glow ---- */
-const glowMat = new THREE.ShaderMaterial({
-  vertexShader: `
-    varying vec3 vNormal;
-    void main() {
-      vNormal = normalize(normalMatrix * normal);
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-    }
-  `,
-  fragmentShader: `
-    varying vec3 vNormal;
-    void main() {
-      float intensity = pow(0.7 - dot(vNormal, vec3(0.0,0.0,1.0)), 2.5);
-      gl_FragColor = vec4(1.0, 1.0, 1.0, 1.0) * intensity * 0.5;
-    }
-  `,
-  side: THREE.BackSide,
-  blending: THREE.AdditiveBlending,
-  transparent: true,
-});
-const glowMesh = new THREE.Mesh(new THREE.SphereGeometry(EARTH_RADIUS * 1.05, 48, 48), glowMat);
-scene.add(glowMesh);
-
-/* ---- Lights ---- */
-const ambient = new THREE.AmbientLight(0x404060);
-scene.add(ambient);
-const sun = new THREE.DirectionalLight(0xffffff, 1.8);
-sun.position.set(5, 3, 5);
-scene.add(sun);
-const fill = new THREE.DirectionalLight(0x8888ff, 0.3);
-fill.position.set(-3, -1, -3);
-scene.add(fill);
-
-/* ---- Controls ---- */
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.dampingFactor = 0.08;
-controls.rotateSpeed = 0.8;
-controls.autoRotate = true;
-controls.autoRotateSpeed = 1.0;
-controls.minDistance = 1.5;
-controls.maxDistance = 6.0;
-controls.target.set(0, 0, 0);
-
-/* ---- Glow texture for markers ---- */
-const glowCanvas = document.createElement('canvas');
-glowCanvas.width = 128;
-glowCanvas.height = 128;
-const gCtx = glowCanvas.getContext('2d');
-const grad2 = gCtx.createRadialGradient(64,64,0,64,64,64);
-grad2.addColorStop(0,'rgba(255,255,255,1)');
-grad2.addColorStop(0.15,'rgba(200,200,200,0.6)');
-grad2.addColorStop(0.4,'rgba(200,200,200,0.2)');
-grad2.addColorStop(1,'rgba(200,200,200,0)');
-gCtx.fillStyle = grad2;
-gCtx.fillRect(0,0,128,128);
-const glowTexture = new THREE.CanvasTexture(glowCanvas);
-
-/* White core for markers */
-const coreCanvas = document.createElement('canvas');
-coreCanvas.width = 64;
-coreCanvas.height = 64;
-const cCtx = coreCanvas.getContext('2d');
-const grad3 = cCtx.createRadialGradient(32,32,0,32,32,32);
-grad3.addColorStop(0,'rgba(255,255,255,1)');
-grad3.addColorStop(0.3,'rgba(255,255,255,0.7)');
-grad3.addColorStop(1,'rgba(255,255,255,0)');
-cCtx.fillStyle = grad3;
-cCtx.fillRect(0,0,64,64);
-const coreTexture = new THREE.CanvasTexture(coreCanvas);
-
-/* ---- Marker management ---- */
-const markerGroup = new THREE.Group();
-scene.add(markerGroup);
-
-function latLngToPos(lat, lng, radius) {
-  const phi = (90 - lat) * Math.PI / 180;
-  const theta = (lng + 180) * Math.PI / 180;
-  return new THREE.Vector3(
-    -radius * Math.sin(phi) * Math.cos(theta),
-    radius * Math.cos(phi),
-    radius * Math.sin(phi) * Math.sin(theta)
-  );
-}
-
-function addGlobeMarkers(footprints) {
-  // Clear old markers
-  while(markerGroup.children.length) {
-    markerGroup.remove(markerGroup.children[0]);
-  }
-
-  if (!footprints || !footprints.length) return;
-
-  footprints.forEach(fp => {
-    if (!fp.lat || !fp.lng) return;
-    const pos = latLngToPos(fp.lat, fp.lng, EARTH_RADIUS);
-
-    // Glow sprite
-    const glowMat2 = new THREE.SpriteMaterial({
-      map: glowTexture,
-      blending: THREE.AdditiveBlending,
-      transparent: true,
-      opacity: 0.9,
-    });
-    const glowSpr = new THREE.Sprite(glowMat2);
-    glowSpr.position.copy(pos);
-    glowSpr.scale.set(0.2, 0.2, 1);
-    markerGroup.add(glowSpr);
-
-    // Core sprite
-    const coreMat = new THREE.SpriteMaterial({
-      map: coreTexture,
-      blending: THREE.AdditiveBlending,
-      transparent: true,
-    });
-    const coreSpr = new THREE.Sprite(coreMat);
-    coreSpr.position.copy(pos);
-    coreSpr.scale.set(0.07, 0.07, 1);
-    markerGroup.add(coreSpr);
-
-    // Ring animation
-    const ringGeo = new THREE.RingGeometry(0.03, 0.04, 24);
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.6,
-    });
-    const ring = new THREE.Mesh(ringGeo, ringMat);
-    ring.position.copy(pos);
-    // Orient ring to face camera by default - orbit controls will rotate it
-    ring.lookAt(0, 0, 0);
-    ring.userData.phase = Math.random() * Math.PI * 2;
-    markerGroup.add(ring);
-  });
-}
-
-/* ---- Animation loop ---- */
-function animate() {
-  requestAnimationFrame(animate);
-  controls.update();
-
-  // Animate rings
-  markerGroup.children.forEach(child => {
-    if (child.isMesh && child.geometry.type === 'RingGeometry') {
-      const scale = 1.0 + Math.sin(Date.now() * 0.002 + (child.userData.phase || 0)) * 0.5;
-      child.scale.set(scale, scale, 1);
-      child.material.opacity = 0.4 + Math.sin(Date.now() * 0.003 + (child.userData.phase || 0)) * 0.2;
-      child.lookAt(0, 0, 0);
-    }
-  });
-
-  renderer.render(scene, camera);
-}
-animate();
-
-/* ---- Public API ---- */
-window._globeAPI.addMarkers = function(footprints) {
-  addGlobeMarkers(footprints);
-};
-window._globeAPI.setView = function(lat, lng) {
-  const pos = latLngToPos(lat, lng, EARTH_RADIUS * 2.2);
-  controls.autoRotate = false;
-  controls.target.set(0, 0, 0);
-  camera.position.copy(pos);
-  controls.update();
-  // Re-enable auto rotate after idle
-  setTimeout(() => { controls.autoRotate = true; }, 3000);
-};
-window._globeAPI.resize = function() {
-  const w2 = container.clientWidth;
-  const h2 = container.clientHeight;
-  camera.aspect = w2 / h2;
-  camera.updateProjectionMatrix();
-  renderer.setSize(w2, h2);
-};
-
-/* Handle container resize */
-const ro = new ResizeObserver(() => {
-  if (typeof resizeGlobe === 'function') resizeGlobe();
-});
-ro.observe(container);
-
-/* Handle window resize */
-window.addEventListener('resize', () => {
-  const w2 = container.clientWidth;
-  const h2 = container.clientHeight;
-  if (w2 > 0 && h2 > 0) {
-    camera.aspect = w2 / h2;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w2, h2);
-  }
-});
-
-/* Signal ready */
-globeReady = true;
-
-// Re-render markers now that globe is ready
-renderGlobeMarkers();
-
-console.log('🌍 Globe ready');
-</script>
-
 </body>
 </html>
